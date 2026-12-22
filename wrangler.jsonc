@@ -1,0 +1,11 @@
+{
+  // Tên này phải trùng tên Worker trên Cloudflare
+  "name": "tram-tin-oa",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Kho dữ liệu SQLite, Cloudflare tự tạo khi deploy, không phải cài database
+  "durable_objects": { "bindings": [{ "name": "OA", "class_name": "TramOA" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TramOA"] }]
+}
